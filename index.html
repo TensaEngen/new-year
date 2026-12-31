@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year's Day 2027 — A Letter for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="music" loop preload="none"></audio>
+
+  <main>
+    <!-- Envelope Screen (Initial State) -->
+    <section id="envelope-screen" class="screen envelope-screen active" aria-label="Sealed New Year letter">
+      <div class="envelope-container">
+        <h1 id="envelope-title" class="envelope-title">For You</h1>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back" aria-hidden="true"></div>
+            <div class="envelope-pocket" aria-hidden="true"></div>
+            <div class="envelope-flap-wrap" aria-hidden="true">
+              <div class="envelope-flap" id="envelope-flap"></div>
+            </div>
+            <button id="wax-seal" class="wax-seal locked" aria-label="Envelope is locked. Enter your codeword to unlock." disabled type="button">
+              <span id="seal-icon" class="seal-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <form id="passcode-form" class="passcode-form" novalidate>
+          <label for="passcode-input" class="sr-only">Enter your codeword</label>
+          <div class="passcode-controls">
+            <input
+              id="passcode-input"
+              class="passcode-input"
+              type="text"
+              placeholder="Enter your codeword..."
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="passcode-error"
+            >
+            <button id="passcode-submit" class="passcode-submit" type="submit">Unlock</button>
+          </div>
+          <p id="passcode-error" class="passcode-error" role="alert" aria-live="polite" hidden></p>
+        </form>
+
+        <p id="envelope-prompt" class="envelope-prompt" hidden>Tap the seal to open.</p>
+      </div>
+    </section>
+
+    <!-- Letter Screen (Opened State) -->
+    <section id="letter-screen" class="screen letter-screen" aria-label="Opened New Year letter" hidden aria-hidden="true">
+      <button id="audio-toggle" class="audio-toggle" aria-label="Play music" aria-pressed="false" type="button">Play music</button>
+      <button id="download-letter" class="download-letter" type="button">Download letter</button>
+
+      <article class="letter-card" id="letter-card" tabindex="-1">
+        <span id="letter-icon" class="letter-icon" aria-hidden="true"></span>
+        <h2 id="letter-greeting" class="letter-greeting">Dear Friend,</h2>
+        <p id="letter-opening" class="letter-opening">Here's to everything ahead in 2027.</p>
+        
+        <figure id="letter-photo-container" class="letter-photo-container" hidden>
+          <div class="photo-frame">
+            <img id="letter-photo" class="letter-photo" alt="">
+          </div>
+          <figcaption id="letter-photo-caption" class="letter-photo-caption"></figcaption>
+        </figure>
+
+        <div id="letter-body" class="letter-body"></div>
+        <p id="letter-signoff" class="letter-signoff">With warmth,</p>
+        <p class="letter-signature" aria-label="Signed Imran">-Imran</p>
+
+        <div class="letter-close">
+          <button id="close-letter" class="letter-close-link" type="button">Close envelope</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="friends.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
